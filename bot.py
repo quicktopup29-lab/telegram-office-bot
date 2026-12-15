@@ -3,8 +3,23 @@ from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes
 from openai import OpenAI
 
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-XAI_API_KEY = os.getenv("XAI_API_KEY")
+TELEGRAM_BOT_TOKEN = os.getenv("9001256275:AAGwMB0aGVIn8ArQ1p081Qa2saR3cncrpo0")
+XAI_API_KEY = os.getenv("curl https://api.x.ai/v1/responses \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $XAI_API_KEY" \
+  -d '{
+    "model": "grok-4.7",
+    "input": [
+        {
+            "role": "system",
+            "content": "You are Grok, a highly intelligent, helpful AI assistant."
+        },
+        {
+            "role": "user",
+            "content": "What is the meaning of life, the universe, and everything?"
+        }
+    ]
+}'")
 
 client = OpenAI(
     api_key=XAI_API_KEY,
